@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мини-проект по информатике</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --ok: #16a34a;
+      --border: #dbe3ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef6ff 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .card {
+      width: min(520px, 100%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+
+    p {
+      margin: 0 0 14px;
+      line-height: 1.45;
+      color: #374151;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover { background: var(--accent-dark); }
+
+    .list {
+      margin: 12px 0;
+      padding-left: 18px;
+    }
+
+    .list li {
+      margin: 6px 0;
+    }
+
+    .footer {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--ok);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Мини-сайт: URL-помощник</h1>
+    <p>Введите адрес сайта, и я добавлю его в маленький список полезных ссылок.</p>
+
+    <div class="row">
+      <input id="urlInput" type="url" placeholder="Например: https://example.com" />
+      <button id="addBtn">Добавить</button>
+    </div>
+
+    <ul id="urlList" class="list"></ul>
+    <div id="message" class="footer"></div>
+  </main>
+
+  <script>
+    const input = document.getElementById('urlInput');
+    const button = document.getElementById('addBtn');
+    const list = document.getElementById('urlList');
+    const message = document.getElementById('message');
+
+    function isValidUrl(value) {
+      try {
+        const u = new URL(value);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+
+    function addUrl() {
+      const value = input.value.trim();
+      if (!value) {
+        message.textContent = 'Введите ссылку.';
+        return;
+      }
+
+      if (!isValidUrl(value)) {
+        message.textContent = 'Неверный формат URL.';
+        return;
+      }
+
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = value;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = value;
+      li.appendChild(a);
+      list.appendChild(li);
+
+      input.value = '';
+      message.textContent = 'Ссылка добавлена.';
+    }
+
+    button.addEventListener('click', addUrl);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addUrl();
+    });
+  </script>
+</body>
+</html>
